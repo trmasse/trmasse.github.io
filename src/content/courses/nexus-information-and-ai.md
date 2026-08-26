@@ -9,7 +9,7 @@ order: 0
 
 ## Course overview
 
-Built in the Articulate Rise LMS, this asynchronous, self-paced course has no instructor,
+Built in the Articulate Rise LMS as my final project for DGMD E-60 Designing Online Courses, this asynchronous, self-paced course has no instructor,
 prerequisites, assignments, or grades — just one module, seven sections, and about an hour
 to complete. It draws on Yuval Noah Harari's 2024 book, *Nexus: A Brief History of
 Information Networks from the Stone Age to AI*, to introduce the major arguments for how
