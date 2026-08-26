@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Reveal from '../components/Reveal.astro';
+
+const sections = [
+  {
+    href: '/courses',
+    title: 'Instructional Design',
+    description: 'Self-paced courses exploring how information and AI are reshaping society, starting with a look at Yuval Noah Harari\'s Nexus.',
+    eyebrow: 'Portfolio',
+  },
+  {
+    href: '/video-editing',
+    title: 'Media Design',
+    description: 'Video and audio projects I\'ve created and edited.',
+    eyebrow: 'Craft',
+  },
+];
+---
+
+<BaseLayout
+  title="Trevor Masse — Portfolio"
+  description="Portfolio of Trevor Masse, Content Program Manager for the HBS AI Institute, showcasing instructional design and video editing work."
+>
+  <!-- Hero -->
+  <section class="mx-auto max-w-content px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+    <div class="reveal max-w-2xl">
+      <p class="text-sm font-semibold uppercase tracking-wide text-primary">Portfolio</p>
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+        Hi, I'm Trevor Masse — Content Program Manager for the HBS AI Institute.
+      </h1>
+      <p class="mt-5 text-lg text-muted">
+        I build online learning experiences at the intersection of education, technology,
+        and AI, and edit video on the side.
+      </p>
+    </div>
+  </section>
+
+  <!-- Section cards -->
+  <section class="mx-auto max-w-content px-4 pb-20 sm:px-6 lg:px-8" aria-label="Portfolio sections">
+    <div class="grid gap-6 sm:grid-cols-2">
+      {
+        sections.map((section) => (
+          <Reveal
+            as="a"
+            href={section.href}
+            class="group flex flex-col gap-3 rounded-card border border-border bg-card p-8 transition-shadow hover:shadow-lg"
+          >
+            <span class="text-xs font-semibold uppercase tracking-wide text-primary">{section.eyebrow}</span>
+            <h2 class="text-2xl font-semibold text-foreground">{section.title}</h2>
+            <p class="text-sm text-muted">{section.description}</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+              Take a look
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </Reveal>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="border-t border-border bg-muted-bg/60 scroll-mt-20">
+    <div class="mx-auto grid max-w-content gap-10 px-4 py-20 sm:px-6 lg:px-8 md:grid-cols-[auto_1fr] md:items-center">
+      <Reveal class="mx-auto md:mx-0">
+        <img
+          src="/media/site/trevor-masse-headshot.jpg"
+          alt="Trevor Masse"
+          width="480"
+          height="480"
+          loading="lazy"
+          class="h-40 w-40 rounded-full border border-border object-cover sm:h-48 sm:w-48"
+        />
+      </Reveal>
+      <Reveal>
+        <h2 class="text-2xl font-semibold text-foreground">About</h2>
+        <p class="mt-4 max-w-2xl text-muted">
+          I'm the Content Program Manager for the HBS AI Institute, where I work on programs
+          and content at the intersection of education, technology, and artificial
+          intelligence.
+        </p>
+      </Reveal>
+    </div>
+  </section>
+</BaseLayout>

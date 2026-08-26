@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import DetailLayout from '../../layouts/DetailLayout.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import Tag from '../../components/Tag.astro';
+
+export async function getStaticPaths() {
+  const videos = await getCollection('videos', ({ data }) => !data.draft);
+  return videos.map((video) => ({
+    params: { slug: video.slug },
+    props: { video },
+  }));
+}
+
+const { video } = Astro.props;
+const { Content } = await render(video);
+const { title, description, thumbnail, tags, role, embed } = video.data;
+---
+
+<DetailLayout
+  title={title}
+  description={description}
+  eyebrow={role}
+  backHref="/video-editing"
+  backLabel="All Projects"
+>
+  <Fragment slot="media">
+    <VideoEmbed embed={embed} thumbnail={thumbnail} title={title} />
+  </Fragment>
+
+  <Fragment slot="meta">
+    <div class="flex flex-wrap items-center gap-3">
+      {tags.map((tag) => <Tag label={tag} />)}
+    </div>
+  </Fragment>
+
+  <Content />
+</DetailLayout>

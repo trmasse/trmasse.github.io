@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tag from './Tag.astro';
+
+interface Props {
+  video: CollectionEntry<'videos'>;
+}
+
+const { video } = Astro.props;
+const { title, description, thumbnail, role, tags } = video.data;
+---
+
+<article class="reveal group flex flex-col overflow-hidden rounded-card border border-border bg-card transition-shadow hover:shadow-lg">
+  <a href={`/video-editing/${video.slug}`} class="relative block aspect-video overflow-hidden bg-muted-bg">
+    <img
+      src={thumbnail}
+      alt={`${title} thumbnail`}
+      width="1280"
+      height="720"
+      loading="lazy"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+    />
+    <span class="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/20">
+      <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-foreground shadow-md">
+        <svg class="ml-1 h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </span>
+    </span>
+  </a>
+
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <span class="text-xs font-semibold uppercase tracking-wide text-primary">{role}</span>
+
+    <h3 class="text-lg font-semibold text-foreground">
+      <a href={`/video-editing/${video.slug}`} class="hover:underline">{title}</a>
+    </h3>
+
+    <p class="flex-1 text-sm text-muted">{description}</p>
+
+    {
+      tags.length > 0 && (
+        <div class="flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <Tag label={tag} />
+          ))}
+        </div>
+      )
+    }
+
+    <a
+      href={`/video-editing/${video.slug}`}
+      class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+    >
+      View Project
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </a>
+  </div>
+</article>

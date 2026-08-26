@@ -1,0 +1,44 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  backHref: string;
+  backLabel: string;
+}
+
+const { title, description, eyebrow, backHref, backLabel } = Astro.props;
+---
+
+<BaseLayout title={`${title} — Trevor Masse`} description={description}>
+  <article class="mx-auto max-w-content px-4 py-12 sm:px-6 lg:px-8">
+    <a
+      href={backHref}
+      class="reveal inline-flex items-center gap-1 text-sm font-medium text-muted transition-colors hover:text-foreground"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M11 18l-6-6 6-6" />
+      </svg>
+      {backLabel}
+    </a>
+
+    <div class="reveal mt-6">
+      <slot name="media" />
+    </div>
+
+    <header class="reveal mt-8 max-w-2xl">
+      {eyebrow && <p class="text-sm font-semibold uppercase tracking-wide text-primary">{eyebrow}</p>}
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{title}</h1>
+      <p class="mt-4 text-lg text-muted">{description}</p>
+      <div class="mt-4">
+        <slot name="meta" />
+      </div>
+    </header>
+
+    <div class="markdown-body reveal mt-10 max-w-2xl">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

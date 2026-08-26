@@ -1,0 +1,14 @@
+---
+interface Props {
+  as?: string;
+  delay?: number; // milliseconds
+  class?: string;
+  [key: string]: unknown; // forwarded to the rendered tag, e.g. `href` when as="a"
+}
+
+const { as: Tag = 'div', delay = 0, class: className = '', ...rest } = Astro.props;
+---
+
+<Tag class={`reveal ${className}`} style={delay ? `transition-delay: ${delay}ms` : undefined} {...rest}>
+  <slot />
+</Tag>

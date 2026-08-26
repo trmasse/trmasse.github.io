@@ -1,0 +1,85 @@
+---
+interface Props {
+  embed: { type: 'youtube' | 'vimeo' | 'file' | 'audio' | 'placeholder'; url?: string };
+  thumbnail: string;
+  title: string;
+}
+
+const { embed, thumbnail, title } = Astro.props;
+
+function extractYoutubeId(url: string): string | null {
+  const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);
+  return match ? match[1] : null;
+}
+
+function extractVimeoId(url: string): string | null {
+  const match = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  return match ? match[1] : null;
+}
+
+const youtubeId = embed.type === 'youtube' && embed.url ? extractYoutubeId(embed.url) : null;
+const vimeoId = embed.type === 'vimeo' && embed.url ? extractVimeoId(embed.url) : null;
+---
+
+{
+  embed.type === 'audio' && embed.url ? (
+    <div>
+      <img
+        src={thumbnail}
+        alt={`Cover art for "${title}"`}
+        class="aspect-square w-full max-w-xs rounded-card border border-border object-cover"
+      />
+      <audio class="mt-4 w-full" controls preload="none">
+        <source src={embed.url} />
+        Your browser doesn't support embedded audio. <a href={embed.url}>Download the episode</a>{' '}
+        instead.
+      </audio>
+    </div>
+  ) : (
+    <div class="aspect-video overflow-hidden rounded-card border border-border bg-muted-bg">
+      {embed.type === 'youtube' && youtubeId ? (
+        <iframe
+          class="h-full w-full"
+          src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+          title={title}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        />
+      ) : embed.type === 'vimeo' && vimeoId ? (
+        <iframe
+          class="h-full w-full"
+          src={`https://player.vimeo.com/video/${vimeoId}`}
+          title={title}
+          loading="lazy"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+        />
+      ) : embed.type === 'file' && embed.url ? (
+        <video class="h-full w-full" controls poster={thumbnail}>
+          <source src={embed.url} />
+          Your browser doesn't support embedded video. <a href={embed.url}>Download the video</a> instead.
+        </video>
+      ) : (
+        <div class="relative flex h-full w-full items-center justify-center">
+          <img
+            src={thumbnail}
+            alt="Placeholder — replace with a real thumbnail once the media is ready"
+            class="absolute inset-0 h-full w-full object-cover opacity-60"
+          />
+          <div class="relative flex flex-col items-center gap-3 px-6 text-center">
+            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-foreground shadow-md">
+              <svg class="ml-1 h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+            <p class="rounded-control bg-black/60 px-3 py-1.5 text-sm font-medium text-white">
+              Media coming soon — set <code>embed.type</code> and <code>embed.url</code> in this
+              project's frontmatter to embed it here.
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

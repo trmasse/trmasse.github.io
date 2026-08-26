@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+/* Switch Tailwind's `dark:` variant from the OS media query to a `.dark`
+   class on <html>, toggled by ThemeToggle.astro. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------
+   Design tokens. Edit values here to re-theme the whole site — every
+   `bg-*`, `text-*`, `border-*`, `rounded-*` utility below is generated
+   from these custom properties by Tailwind's @theme.
+   --------------------------------------------------------------------- */
+@theme {
+  --color-background: #fafaf9;
+  --color-foreground: #18181b;
+  --color-muted: #71717a;
+  --color-muted-bg: #f0f0f1;
+  --color-border: #e4e4e7;
+  --color-card: #ffffff;
+  --color-primary: #14532d;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #0891b2;
+
+  --radius-card: 1rem;
+  --radius-control: 0.5rem;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --container-content: 72rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-background: #0a0a0c;
+  --color-foreground: #f4f4f5;
+  --color-muted: #a1a1aa;
+  --color-muted-bg: #18181b;
+  --color-border: #27272a;
+  --color-card: #131316;
+  --color-primary: #4ade80;
+  --color-primary-foreground: #0a0a0c;
+  --color-accent: #22d3ee;
+}
+
+/* ---------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Visible, high-contrast focus ring for keyboard navigation. */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 50;
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-control);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------------------------------------------------------------------
+   Scroll reveal — subtle, respects prefers-reduced-motion.
+   Toggled by src/scripts/reveal.ts adding/removing `is-visible`.
+   --------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Markdown body — styles rendered course/video detail content (plain
+   HTML output from Astro's markdown renderer, no typography plugin).
+   --------------------------------------------------------------------- */
+.markdown-body > * + * {
+  margin-top: 1.25em;
+}
+
+.markdown-body h2 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  margin-top: 2em;
+}
+
+.markdown-body h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: 1.75em;
+}
+
+.markdown-body p,
+.markdown-body li {
+  line-height: 1.75;
+  color: var(--color-foreground);
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 1.5em;
+}
+
+.markdown-body ul {
+  list-style: disc;
+}
+
+.markdown-body ol {
+  list-style: decimal;
+}
+
+.markdown-body a {
+  color: var(--color-primary);
+  text-underline-offset: 2px;
+  text-decoration: underline;
+}
+
+.markdown-body blockquote {
+  border-left: 3px solid var(--color-border);
+  color: var(--color-muted);
+  padding-left: 1em;
+  font-style: italic;
+}
+
+.markdown-body code {
+  background-color: var(--color-muted-bg);
+  border-radius: 0.25rem;
+  padding: 0.125em 0.375em;
+  font-size: 0.875em;
+}
+
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+}

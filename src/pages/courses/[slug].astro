@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import DetailLayout from '../../layouts/DetailLayout.astro';
+import Tag from '../../components/Tag.astro';
+
+export async function getStaticPaths() {
+  const courses = await getCollection('courses', ({ data }) => !data.draft);
+  return courses.map((course) => ({
+    params: { slug: course.slug },
+    props: { course },
+  }));
+}
+
+const { course } = Astro.props;
+const { Content } = await render(course);
+const { title, description, thumbnail, tags, level, ctaLabel, ctaUrl } = course.data;
+---
+
+<DetailLayout
+  title={title}
+  description={description}
+  eyebrow={level}
+  backHref="/courses"
+  backLabel="All Courses"
+>
+  <Fragment slot="media">
+    <img
+      src={thumbnail}
+      alt={`Placeholder — replace with a real image representing "${title}"`}
+      width="800"
+      height="600"
+      class="aspect-[4/3] w-full rounded-card border border-border object-cover"
+    />
+  </Fragment>
+
+  <Fragment slot="meta">
+    <div class="flex flex-wrap items-center gap-3">
+      {tags.map((tag) => <Tag label={tag} />)}
+      {
+        ctaUrl && (
+          <a
+            href={ctaUrl}
+            class="inline-flex items-center justify-center rounded-control bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
+          >
+            {ctaLabel}
+          </a>
+        )
+      }
+    </div>
+  </Fragment>
+
+  <Content />
+</DetailLayout>

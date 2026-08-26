@@ -1,0 +1,61 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const navLinks = [
+  { href: '/courses', label: 'Instructional Design' },
+  { href: '/video-editing', label: 'Media Design' },
+  { href: '/#about', label: 'About' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+  <div class="mx-auto flex max-w-content items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+    <a href="/" class="text-lg font-semibold tracking-tight text-foreground">
+      Trevor Masse
+      <span class="sr-only">— Home</span>
+    </a>
+
+    <nav class="hidden items-center gap-6 md:flex" aria-label="Primary">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-muted transition-colors hover:text-foreground"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <ThemeToggle />
+
+      <details class="relative md:hidden">
+        <summary
+          class="flex h-9 w-9 list-none items-center justify-center rounded-control border border-border text-foreground [&::-webkit-details-marker]:hidden"
+          aria-label="Open menu"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </summary>
+        <nav
+          class="absolute right-0 mt-2 flex w-52 flex-col gap-1 rounded-card border border-border bg-card p-2 shadow-lg"
+          aria-label="Primary"
+        >
+          {
+            navLinks.map((link) => (
+              <a
+                href={link.href}
+                class="rounded-control px-3 py-2 text-sm font-medium text-foreground hover:bg-muted-bg"
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
