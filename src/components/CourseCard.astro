@@ -8,11 +8,11 @@ interface Props {
 
 const { course } = Astro.props;
 const { title, description, thumbnail, tags, level, ctaLabel, ctaUrl } = course.data;
-const href = ctaUrl ?? `/courses/${course.slug}`;
+const href = ctaUrl ?? `/instructional-design/${course.slug}`;
 ---
 
 <article class="reveal group flex flex-col overflow-hidden rounded-card border border-border bg-card transition-shadow hover:shadow-lg">
-  <a href={`/courses/${course.slug}`} class="block aspect-[4/3] overflow-hidden bg-muted-bg">
+  <a href={`/instructional-design/${course.slug}`} class="block aspect-[4/3] overflow-hidden bg-muted-bg">
     <img
       src={thumbnail}
       alt={`Placeholder thumbnail — replace with a real image representing "${title}"`}
@@ -27,7 +27,7 @@ const href = ctaUrl ?? `/courses/${course.slug}`;
     {level && <span class="text-xs font-semibold uppercase tracking-wide text-primary">{level}</span>}
 
     <h3 class="text-lg font-semibold text-foreground">
-      <a href={`/courses/${course.slug}`} class="hover:underline">{title}</a>
+      <a href={`/instructional-design/${course.slug}`} class="hover:underline">{title}</a>
     </h3>
 
     <p class="flex-1 text-sm text-muted">{description}</p>

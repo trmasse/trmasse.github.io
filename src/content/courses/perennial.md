@@ -25,21 +25,39 @@ before you'd otherwise forget the answer.
    and it returns sooner, right before you'd forget it again.
 3. **Type your answer** — Instead of picking from a list, you type what you remember, so
    you're actually practicing recall, not just recognizing a familiar option.
-4. **AI-graded recall** — Typed answers are graded by Claude, which judges whether a
-   free-text response captures the right idea rather than requiring an exact match, with
-   multiple choice as a fallback.
-5. **Your library** — Every question you've answered is searchable, with a record of how
+4. **Your library** — Every question you've answered is searchable, with a record of how
    often you recalled it on the first try and the option to let a question go or bring it
    back.
+5. **Free** — No membership, no ads. Perennial only keeps track of your name, your email,
+   and your answer history.
+6. **Close counts** — A typed answer gets a quick AI check to see if you had it right,
+   even if you only remembered part of it.
+7. **A second chance** — Can't recall it? Pick from four choices instead. Recognizing the
+   answer still helps it stick, and the question comes back sooner next time.
+8. **Checked by editors** — Human editors write every question and review the answers,
+   including the ones AI has already checked.
 
-![Screenshot of the Perennial landing page](/media/courses/perennial-cover.jpg)
+![Screenshot of the Perennial "How it works" section](/media/courses/perennial-how-it-works.png)
+
+A due question, with the typed-recall field in action:
+
+![Screenshot of a due question in Perennial, with a text field to type the answer](/media/courses/perennial-quiz.png)
+
+And the library, where answered questions can be searched, reviewed, or let go:
+
+![Screenshot of the Perennial library, showing questions in rotation and let go](/media/courses/perennial-library.png)
 
 ## Design & build
 
 The prototype is built in Framer, with a Convex backend handling accounts, question
-scheduling, and the spaced-repetition logic, and Claude grading each typed answer for
-accuracy. No membership and no ads — just weekly questions, a login, and a personal
-library of what you've learned.
+scheduling, and the spaced-repetition logic. Claude grades each typed answer for accuracy,
+with human editors writing every question and reviewing both the correct and incorrect
+answers AI has already sorted:
+
+![Screenshot of the Perennial editor view, showing correct and incorrect answers for a question](/media/courses/perennial-editor.png)
+
+No membership and no ads — just weekly questions, a login, and a personal library of what
+you've learned.
 
 ## Who this is for
 
