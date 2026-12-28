@@ -43,6 +43,10 @@ A due question, with the typed-recall field in action:
 
 ![Screenshot of a due question in Perennial, with a text field to type the answer](/media/courses/perennial-quiz.png)
 
+Get it wrong, and Perennial falls back to multiple choice instead of just marking it missed:
+
+![Screenshot of a Perennial question after an incorrect typed answer, now showing four multiple-choice options](/media/courses/perennial-multiple-choice.jpg)
+
 And the library, where answered questions can be searched, reviewed, or let go:
 
 ![Screenshot of the Perennial library, showing questions in rotation and let go](/media/courses/perennial-library.png)
