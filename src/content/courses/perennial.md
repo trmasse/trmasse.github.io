@@ -3,7 +3,7 @@ title: "Perennial: A Spaced-Repetition News Quiz"
 description: "A news-literacy app that uses spaced repetition and AI-graded recall to help people actually remember the news — designed and built as a product, not a course."
 thumbnail: "/media/courses/perennial-cover.jpg"
 tags: ["Instructional Design", "EdTech", "AI", "Spaced Repetition"]
-level: "Capstone Project"
+level: "Public Learning App"
 ctaLabel: "Try Perennial"
 ctaUrl: "https://bewildered-goals-015722.framer.app"
 order: 1

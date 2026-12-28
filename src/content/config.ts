@@ -11,8 +11,8 @@ const courses = defineCollection({
       thumbnail: z.string(), // path under /media/courses, e.g. "/media/courses/my-course.jpg"
       tags: z.array(z.string()).default([]),
       level: z.string().optional(), // e.g. "Beginner", "Intermediate"
-      ctaLabel: z.string().default('View Course'),
-      ctaUrl: z.string().url().optional(), // set to link the CTA straight to an external platform
+      ctaLabel: z.string().default('View Course'), // label for the external button on the detail page (only shown if ctaUrl is set)
+      ctaUrl: z.string().url().optional(), // set to add an external link button on the detail page, e.g. to a live app
       order: z.number().default(0), // lower numbers appear first in the grid
       draft: z.boolean().default(false), // set true to hide from the site without deleting the file
     }),

@@ -7,8 +7,7 @@ interface Props {
 }
 
 const { course } = Astro.props;
-const { title, description, thumbnail, tags, level, ctaLabel, ctaUrl } = course.data;
-const href = ctaUrl ?? `/instructional-design/${course.slug}`;
+const { title, description, thumbnail, tags, level } = course.data;
 ---
 
 <article class="reveal group flex flex-col overflow-hidden rounded-card border border-border bg-card transition-shadow hover:shadow-lg">
@@ -43,10 +42,10 @@ const href = ctaUrl ?? `/instructional-design/${course.slug}`;
     }
 
     <a
-      href={href}
+      href={`/instructional-design/${course.slug}`}
       class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
     >
-      {ctaLabel}
+      View Project
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5 12h14M13 6l6 6-6 6" />
       </svg>
